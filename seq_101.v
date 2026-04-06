@@ -22,6 +22,18 @@ module seq_101(out,state,clk_out,clk_led,in,clk,rst_n,clk_in);
   
   // Clock 3s.period
   
+  parameter integer TICKS_500MS = 150_000_000; //# of ticks per 0.5s
+ reg [24:0] tick_cnt = 25'b0; // count 0..24_999_999
+ always@(posedge clk_in)begin
+   if(tick_cnt==TICKS_500MS-1)begin
+	  clk_out <= ~clk_out;
+	  clk_led <= ~clk_out;
+	  tick_cnt <= 25'b0;  
+   end
+
+   else tick_cnt = tick_cnt + 25'b1;
+ end
+  
 
  //stat assignment 
   parameter [1:0] S0 = 2'b00;
