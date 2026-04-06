@@ -17,8 +17,11 @@ module seq_101(out,state,clk_out,clk_led,in,clk,rst_n,clk_in);
   input            in;
   input            clk;
   input            rst_n;
+  input            clk_in
   output reg       out;
   output reg [1:0] state;
+  output reg clk_out = 1'b0;
+  output reg clk_led = 1'b0;
   
   // Clock 3s.period
   
