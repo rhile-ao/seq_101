@@ -12,39 +12,21 @@ Design Engineer:
 Date:
  31 Mar 2026
 --------------------------------------------*/
-module seq_101(out,state,clk_out,clk_led,in,clk,rst_n,clk_in);
+module seq_101(out,state,in,clk,rst_n);
  //ports
   input            in;
   input            clk;
   input            rst_n;
-  input            clk_in;
   output reg       out;
   output reg [1:0] state;
-  output reg clk_out = 1'b0;
-  output reg clk_led = 1'b0;
-  
-  // Clock 3s.period
-  
-  parameter integer TICKS_500MS = 150_000_000; //# of ticks per 0.5s
- reg [24:0] tick_cnt = 25'b0; // count 0..24_999_999
- always@(posedge clk_in)begin
-   if(tick_cnt==TICKS_500MS-1)begin
-	  clk_out <= ~clk_out;
-	  clk_led <= ~clk_out;
-	  tick_cnt <= 25'b0;  
-   end
 
-   else tick_cnt = tick_cnt + 25'b1;
- end
-  
-
- //stat assignment 
-  parameter [1:0] S0 = 2'b00;
-  parameter [1:0] S1 = 2'b01;
-  parameter [1:0] S2 = 2'b10;
-  parameter [1:0] S3 = 2'b11;
-  reg [1:0] nxt;
-  reg [1:0] pre;
+ //state assignment 
+  localparam [1:0] S0 = 2'b00;
+  localparam [1:0] S1 = 2'b01;
+  localparam [1:0] S2 = 2'b10;
+  localparam [1:0] S3 = 2'b11;
+  reg [1:0] nxt = 1'b0;
+  reg [1:0] pre = 1'b0;
 
  //input block
   always @(in,pre)begin
