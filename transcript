@@ -1,0 +1,26 @@
+# Reading pref.tcl
+# OpenFile C:/Users/Jireh/Desktop/FSM_Demo/FSM_seq_101/seq_101/testbench.v
+vlog -reportprogress 300 -work work C:/Users/Jireh/Desktop/FSM_Demo/FSM_seq_101/seq_101/testbench.v
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 09:59:28 on Apr 14,2026
+# vlog -reportprogress 300 -work work C:/Users/Jireh/Desktop/FSM_Demo/FSM_seq_101/seq_101/testbench.v 
+# -- Compiling module testbench
+# 
+# Top level modules:
+# 	testbench
+# End time: 09:59:29 on Apr 14,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+vsim -gui work.testbench
+# vsim -gui work.testbench 
+# Start time: 09:59:50 on Apr 14,2026
+# Loading work.testbench
+# Loading work.seq_101
+# ** Warning: (vsim-2685) [TFMPC] - Too few port connections for 'dut'.  Expected 8, found 5.
+#    Time: 0 ps  Iteration: 0  Instance: /testbench/dut File: C:/Users/Jireh/Desktop/FSM_Demo/FSM_seq_101/seq_101/testbench.v Line: 12
+# ** Warning: (vsim-3722) C:/Users/Jireh/Desktop/FSM_Demo/FSM_seq_101/seq_101/testbench.v(12): [TFMPC] - Missing connection for port 'clk_out'.
+# ** Warning: (vsim-3722) C:/Users/Jireh/Desktop/FSM_Demo/FSM_seq_101/seq_101/testbench.v(12): [TFMPC] - Missing connection for port 'clk_led'.
+# ** Warning: (vsim-3722) C:/Users/Jireh/Desktop/FSM_Demo/FSM_seq_101/seq_101/testbench.v(12): [TFMPC] - Missing connection for port 'clk_in'.
+add wave sim:/testbench/*
+run
+# End time: 10:05:01 on Apr 14,2026, Elapsed time: 0:05:11
+# Errors: 0, Warnings: 4
